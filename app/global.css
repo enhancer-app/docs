@@ -45,17 +45,17 @@ html {
   font-feature-settings: "ss01", "cv11";
 }
 
-#nd-sidebar {
+:is(#nd-sidebar, #nd-sidebar-mobile) {
   background: var(--docs-sidebar);
 }
 
-.dark #nd-sidebar {
+.dark :is(#nd-sidebar, #nd-sidebar-mobile) {
   --color-fd-muted: #191923;
   --color-fd-secondary: #1c1c27;
   --color-fd-muted-foreground: #b6b4c6;
 }
 
-#nd-sidebar a[data-active="true"] {
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
   background: rgb(145 71 255 / 13%);
   color: var(--color-fd-primary);
   font-weight: 600;
