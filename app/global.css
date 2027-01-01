@@ -3,8 +3,83 @@
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
 
+:root {
+  --color-fd-background: #fcfbff;
+  --color-fd-foreground: #1c1927;
+  --color-fd-muted: #f2f0f8;
+  --color-fd-muted-foreground: #635e73;
+  --color-fd-border: rgb(68 46 109 / 14%);
+  --color-fd-card: #fff;
+  --color-fd-card-foreground: var(--color-fd-foreground);
+  --color-fd-primary: #6d2bc9;
+  --color-fd-primary-foreground: #fff;
+  --color-fd-accent: #eee7fc;
+  --color-fd-accent-foreground: #5820a7;
+  --color-fd-secondary: #f3f1fa;
+  --color-fd-ring: #9147ff;
+  --docs-sidebar: #f6f5fb;
+}
+
+.dark {
+  --color-fd-background: #09090d;
+  --color-fd-foreground: #f7f6fc;
+  --color-fd-muted: #191923;
+  --color-fd-muted-foreground: #b6b4c6;
+  --color-fd-border: rgb(196 189 235 / 14%);
+  --color-fd-card: #14141c;
+  --color-fd-popover: #181821;
+  --color-fd-primary: #c3a3ff;
+  --color-fd-primary-foreground: #170c29;
+  --color-fd-accent: #252036;
+  --color-fd-accent-foreground: #e6d9ff;
+  --color-fd-secondary: #1c1c27;
+  --docs-sidebar: #0e0e14;
+}
+
 html {
   scrollbar-gutter: stable;
+}
+
+#nd-docs-layout {
+  background: radial-gradient(ellipse 52% 320px at 50% 0, rgb(145 71 255 / 7%), transparent);
+  font-feature-settings: "ss01", "cv11";
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) {
+  background: var(--docs-sidebar);
+}
+
+.dark :is(#nd-sidebar, #nd-sidebar-mobile) {
+  --color-fd-muted: #191923;
+  --color-fd-secondary: #1c1c27;
+  --color-fd-muted-foreground: #b6b4c6;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
+  background: rgb(145 71 255 / 13%);
+  color: var(--color-fd-primary);
+  font-weight: 600;
+}
+
+#nd-page > h1 {
+  font-size: clamp(1.875rem, 3vw, 2.375rem);
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+
+#nd-page .prose :is(h2, h3) {
+  letter-spacing: -0.025em;
+}
+
+#nd-page .prose p a:not(.not-prose) {
+  color: var(--color-fd-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+#nd-page a.bg-fd-card:hover {
+  border-color: var(--color-fd-primary);
 }
 
 html > body[data-scroll-locked] {
